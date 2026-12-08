@@ -1,0 +1,48 @@
+<a class="skip" href="#main" (click)="skipToContent($event)">Skip to content</a>
+<header
+  class="shell flex flex-wrap items-center justify-between gap-5 border-b border-white/10 py-6"
+>
+  <a routerLink="/fantasy" class="brand" aria-label="Touchline Fantasy home"
+    ><span class="brand-mark">T</span><span>TOUCHLINE<small>FANTASY FOOTBALL</small></span></a
+  >
+  <nav aria-label="Main navigation" class="flex flex-wrap gap-5 text-xs">
+    <a
+      routerLink="/fantasy"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+      >Overview</a
+    >
+    <a routerLink="/fantasy/market" routerLinkActive="active" ariaCurrentWhenActive="page"
+      >Market</a
+    >
+    <a routerLink="/fantasy/squad" routerLinkActive="active" ariaCurrentWhenActive="page">Squad</a>
+    <a routerLink="/fantasy/captain" routerLinkActive="active" ariaCurrentWhenActive="page"
+      >Captain</a
+    >
+    <a routerLink="/fantasy/new" routerLinkActive="active" ariaCurrentWhenActive="page"
+      >Team details ↗</a
+    >
+    <a routerLink="/fantasy/dashboard" routerLinkActive="active" ariaCurrentWhenActive="page"
+      >My team</a
+    >
+    <a routerLink="/fantasy/gameweeks" routerLinkActive="active" ariaCurrentWhenActive="page"
+      >Gameweeks</a
+    >
+    <a routerLink="/fantasy/leagues" routerLinkActive="active">Leagues</a>
+    @if (auth.user()) {
+      <button type="button" (click)="auth.logout()">Sign out</button>
+    } @else {
+      <a routerLink="/fantasy/login" routerLinkActive="active">Sign in</a>
+    }
+  </nav>
+</header>
+<main #main id="main" class="shell" tabindex="-1">
+  <router-outlet (activate)="focusPage()" />
+</main>
+<footer
+  class="shell flex flex-wrap justify-between gap-3 border-t border-white/10 py-6 text-xs text-stone-400"
+>
+  <span>Four clubs. Your own eleven.</span
+  ><span>Educational prototype · Fictional competition & values</span>
+</footer>

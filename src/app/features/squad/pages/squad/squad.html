@@ -1,0 +1,139 @@
+<section class="squad-shell">
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">{{ squad.teams.team()?.name || 'YOUR SQUAD' }} / FANTASY FOOTBALL</p>
+      <h1 class="page-title">SQUAD <em>MANAGEMENT</em></h1>
+      <p class="mt-4 text-sm text-stone-300">
+        Select players in the market, review your formation here, and save your squad.
+      </p>
+    </div>
+    <div class="squad-actions">
+      <a class="button secondary" routerLink="/fantasy/market">Review the market ↗</a>
+      @if (squad.ready() && squad.complete() && !squad.dirty()) {
+        <a class="button" routerLink="/fantasy/captain">Choose your captain →</a>
+      }
+    </div>
+  </header>
+  <app-load-state
+    [loading]="squad.catalog.loading()"
+    [error]="squad.catalog.error()"
+    (retry)="squad.catalog.load()"
+  />
+  <app-load-state
+    [loading]="squad.teams.loading()"
+    [error]="squad.teams.loadError()"
+    (retry)="squad.teams.restore()"
+  />
+  @if (!squad.teams.loading() && !squad.teams.loadError() && !squad.teams.team()) {
+    <p class="notice">Create a fantasy team before building your eleven.</p>
+    <a class="button" routerLink="/fantasy/new">Create your team →</a>
+  }
+  @if (squad.ready()) {
+    <div class="squad-layout">
+      <aside class="club-sidebar">
+        @if (club(); as club) {
+          <div class="club-lockup">
+            <img [src]="club.crest" alt="" />
+            <div>
+              <p class="eyebrow">FAVOURITE CLUB</p>
+              <h2 class="display">{{ club.name }}</h2>
+            </div>
+          </div>
+        }
+        <app-budget-summary />
+        <details class="club-limits">
+          <summary>Club limits · {{ squad.catalog.rules()?.maxPerClub }} per club</summary>
+          @for (club of squad.catalog.competitionClubs(); track club.id) {
+            <div>
+              <span>{{ club.name }}</span><span
+                >{{ clubCount(club.id) }} / {{ squad.catalog.rules()?.maxPerClub }}</span
+              >
+            </div>
+          }
+        </details>
+        <p class="eyebrow">FORMATION</p>
+        <select
+          class="formation"
+          aria-label="Formation"
+          [value]="squad.formation()"
+          [disabled]="squad.locked() || squad.teams.saving()"
+          (change)="
+            squad.changeFormation($any($event.target).value);
+            $any($event.target).value = squad.formation()
+          "
+        >
+          @for (formation of squad.formations; track formation) {
+            <option [value]="formation" [selected]="formation === squad.formation()">
+              {{ formation }}
+            </option>
+          }
+        </select>
+        <div class="instructions">
+          <p class="eyebrow">BUILD YOUR STARTING XI</p>
+          <p>01 · Select a player to view their profile.</p>
+          <p>02 · Select two cards or drag to swap.</p>
+          <p>03 · Save your matchday lineup.</p>
+        </div>
+      </aside>
+      <section class="pitch-column" aria-label="Starting eleven">
+        <div class="pitch-top">
+          <span>STARTING XI</span><span>{{ squad.formation() }} / BALANCED</span>
+        </div>
+        <app-squad-pitch
+          [players]="squad.starters()"
+          [bench]="squad.bench()"
+          [formation]="squad.formation()"
+          (promote)="squad.promote($event)"
+          [locked]="squad.locked() || squad.teams.saving()"
+          (remove)="squad.remove($event)"
+          (swap)="squad.swap($event[0], $event[1])"
+          (inspect)="selectedId.set($event)"
+        />
+      </section>
+      <aside class="player-inspector" aria-label="Selected player">
+        <p class="eyebrow">PLAYER PROFILE</p>
+        @if (selected(); as player) {
+          <div class="profile-card"><app-fantasy-player-card [player]="player" /></div>
+          <h2 class="display profile-name">{{ player.name }}</h2>
+          <p class="profile-position">
+            {{ player.position | positionLabel }} · {{ playerClub(player.clubId) }}
+          </p>
+          <div class="profile-detail">
+            <span>FANTASY PRICE</span><strong>€{{ player.priceTenths / 10 }}m</strong>
+          </div>
+          <div class="profile-detail">
+            <span>CAPTAIN</span
+            ><strong>{{
+              squad.teams.team()?.captainId === player.id ? 'Yes · double points' : 'No'
+            }}</strong>
+          </div>
+          <div class="instructions">
+            <p class="eyebrow">SELECTED PITCH PLAYER</p>
+            <p>
+              Select another card to swap. Substitutions may change your formation; your budget
+              stays the same.
+            </p>
+          </div>
+        } @else {
+          <p class="instructions">Add a player from the market to build your starting eleven.</p>
+        }
+      </aside>
+    </div>
+    @if (squad.error()) {
+      <div class="surface mt-5 p-5">
+        <p class="text-sm">Repair your saved draft by removing players below.</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          @for (id of squad.allIds(); track $index) {
+            <button
+              class="filter"
+              [disabled]="squad.locked() || squad.teams.saving()"
+              (click)="squad.remove(id)"
+            >
+              Remove {{ playerName(id) }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+  }
+</section>

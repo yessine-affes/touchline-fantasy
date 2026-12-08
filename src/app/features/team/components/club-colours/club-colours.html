@@ -1,0 +1,12 @@
+<span class="palette" aria-label="Club colours">
+  <span class="swatches" aria-hidden="true">
+    @for (color of club().colors; track color.hex) {
+      <span [style.background]="color.hex"></span>
+    }
+  </span>
+  <span class="names">
+    @for (color of club().colors; track color.hex; let last = $last) {
+      {{ color.name }}{{ last ? '' : ' / ' }}
+    }
+  </span>
+</span>

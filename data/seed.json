@@ -1,0 +1,1557 @@
+{
+  "rules": {
+    "id": "standard",
+    "budgetTenths": 1000,
+    "squadSize": 11,
+    "maxPerClub": 4,
+    "formation": {
+      "GK": 1,
+      "DEF": 4,
+      "MID": 3,
+      "FWD": 3
+    },
+    "gameweekCount": 3
+  },
+  "clubs": [
+    {
+      "id": "madrid",
+      "name": "Real Madrid",
+      "country": "Spain",
+      "color": "#F5F5F0",
+      "crest": "/crests/madrid.png",
+      "poster": "/posters/madrid.jpg",
+      "video": "/videos/madrid.mp4",
+      "colors": [
+        {
+          "name": "White",
+          "hex": "#F5F5F0"
+        },
+        {
+          "name": "Gold",
+          "hex": "#C7B474"
+        }
+      ],
+      "inCompetition": true
+    },
+    {
+      "id": "barcelona",
+      "name": "FC Barcelona",
+      "country": "Spain",
+      "color": "#A50044",
+      "crest": "/crests/barcelona.png",
+      "poster": "/posters/barcelona.jpg",
+      "video": "/videos/barcelona.mp4",
+      "colors": [
+        {
+          "name": "Burgundy",
+          "hex": "#A50044"
+        },
+        {
+          "name": "Blue",
+          "hex": "#004D98"
+        }
+      ],
+      "inCompetition": true
+    },
+    {
+      "id": "inter",
+      "name": "Inter Milan",
+      "country": "Italy",
+      "color": "#0068A8",
+      "crest": "/crests/inter.png",
+      "poster": "/posters/inter.jpg",
+      "video": "/videos/inter.mp4",
+      "colors": [
+        {
+          "name": "Blue",
+          "hex": "#0068A8"
+        },
+        {
+          "name": "Black",
+          "hex": "#101010"
+        }
+      ],
+      "inCompetition": true
+    },
+    {
+      "id": "liverpool",
+      "name": "Liverpool FC",
+      "country": "England",
+      "color": "#C8102E",
+      "crest": "/crests/liverpool.png",
+      "poster": "/posters/liverpool.jpg",
+      "video": "/videos/liverpool.mp4",
+      "colors": [
+        {
+          "name": "Red",
+          "hex": "#C8102E"
+        },
+        {
+          "name": "White",
+          "hex": "#FFFFFF"
+        }
+      ],
+      "inCompetition": true
+    },
+    {
+      "id": "city",
+      "name": "Manchester City",
+      "country": "England",
+      "crest": "/crests/city.png",
+      "poster": "/posters/city.jpg",
+      "video": "/videos/city.mp4",
+      "colors": [
+        {
+          "name": "Sky blue",
+          "hex": "#6CABDD"
+        },
+        {
+          "name": "White",
+          "hex": "#FFFFFF"
+        }
+      ],
+      "color": "#6CABDD",
+      "inCompetition": false
+    }
+  ],
+  "players": [
+    {
+      "id": "courtois",
+      "name": "Courtois",
+      "clubId": "madrid",
+      "position": "GK",
+      "priceTenths": 50,
+      "portrait": "/players/courtois.webp"
+    },
+    {
+      "id": "lunin",
+      "name": "Lunin",
+      "clubId": "madrid",
+      "position": "GK",
+      "priceTenths": 40,
+      "portrait": "/players/lunin.webp"
+    },
+    {
+      "id": "rudiger",
+      "name": "Rüdiger",
+      "clubId": "madrid",
+      "position": "DEF",
+      "priceTenths": 55,
+      "portrait": "/players/rudiger.webp"
+    },
+    {
+      "id": "trent",
+      "name": "Trent",
+      "clubId": "madrid",
+      "position": "DEF",
+      "priceTenths": 60,
+      "portrait": "/players/trent.webp"
+    },
+    {
+      "id": "bellingham",
+      "name": "Bellingham",
+      "clubId": "madrid",
+      "position": "MID",
+      "priceTenths": 90,
+      "portrait": "/players/bellingham.webp"
+    },
+    {
+      "id": "valverde",
+      "name": "Valverde",
+      "clubId": "madrid",
+      "position": "MID",
+      "priceTenths": 75,
+      "portrait": "/players/valverde.webp"
+    },
+    {
+      "id": "mbappe",
+      "name": "Mbappé",
+      "clubId": "madrid",
+      "position": "FWD",
+      "priceTenths": 120,
+      "portrait": "/players/mbappe.webp"
+    },
+    {
+      "id": "vini",
+      "name": "Vini Jr.",
+      "clubId": "madrid",
+      "position": "FWD",
+      "priceTenths": 110,
+      "portrait": "/players/vini.webp"
+    },
+    {
+      "id": "barcelona-1",
+      "name": "Ter Stegen",
+      "clubId": "barcelona",
+      "position": "GK",
+      "priceTenths": 50,
+      "portrait": "/players/barcelona-1.png"
+    },
+    {
+      "id": "barcelona-2",
+      "name": "Iñaki Peña",
+      "clubId": "barcelona",
+      "position": "GK",
+      "priceTenths": 40,
+      "portrait": "/players/barcelona-2.png"
+    },
+    {
+      "id": "barcelona-3",
+      "name": "Koundé",
+      "clubId": "barcelona",
+      "position": "DEF",
+      "priceTenths": 55,
+      "portrait": "/players/barcelona-3.png"
+    },
+    {
+      "id": "barcelona-4",
+      "name": "Balde",
+      "clubId": "barcelona",
+      "position": "DEF",
+      "priceTenths": 60,
+      "portrait": "/players/barcelona-4.png"
+    },
+    {
+      "id": "barcelona-5",
+      "name": "Pedri",
+      "clubId": "barcelona",
+      "position": "MID",
+      "priceTenths": 90,
+      "portrait": "/players/barcelona-5.png"
+    },
+    {
+      "id": "barcelona-6",
+      "name": "Gavi",
+      "clubId": "barcelona",
+      "position": "MID",
+      "priceTenths": 45,
+      "portrait": "/players/barcelona-6.png"
+    },
+    {
+      "id": "barcelona-7",
+      "name": "Lamine Yamal",
+      "clubId": "barcelona",
+      "position": "FWD",
+      "priceTenths": 120,
+      "portrait": "/players/barcelona-7.png"
+    },
+    {
+      "id": "barcelona-8",
+      "name": "Raphinha",
+      "clubId": "barcelona",
+      "position": "FWD",
+      "priceTenths": 80,
+      "portrait": "/players/barcelona-8.png"
+    },
+    {
+      "id": "inter-1",
+      "name": "Sommer",
+      "clubId": "inter",
+      "position": "GK",
+      "priceTenths": 50,
+      "portrait": "/players/inter-1.png"
+    },
+    {
+      "id": "inter-2",
+      "name": "Martínez",
+      "clubId": "inter",
+      "position": "GK",
+      "priceTenths": 40,
+      "portrait": "/players/inter-2.png"
+    },
+    {
+      "id": "inter-3",
+      "name": "Bastoni",
+      "clubId": "inter",
+      "position": "DEF",
+      "priceTenths": 55,
+      "portrait": "/players/inter-3.png"
+    },
+    {
+      "id": "inter-4",
+      "name": "Dimarco",
+      "clubId": "inter",
+      "position": "DEF",
+      "priceTenths": 60,
+      "portrait": "/players/inter-4.png"
+    },
+    {
+      "id": "inter-5",
+      "name": "Barella",
+      "clubId": "inter",
+      "position": "MID",
+      "priceTenths": 90,
+      "portrait": "/players/inter-5.png"
+    },
+    {
+      "id": "inter-6",
+      "name": "Çalhanoğlu",
+      "clubId": "inter",
+      "position": "MID",
+      "priceTenths": 50,
+      "portrait": "/players/inter-6.png"
+    },
+    {
+      "id": "inter-7",
+      "name": "Lautaro",
+      "clubId": "inter",
+      "position": "FWD",
+      "priceTenths": 120,
+      "portrait": "/players/inter-7.png"
+    },
+    {
+      "id": "inter-8",
+      "name": "Thuram",
+      "clubId": "inter",
+      "position": "FWD",
+      "priceTenths": 75,
+      "portrait": "/players/inter-8.png"
+    },
+    {
+      "id": "liverpool-1",
+      "name": "Alisson",
+      "clubId": "liverpool",
+      "position": "GK",
+      "priceTenths": 50,
+      "portrait": "/players/liverpool-1.png"
+    },
+    {
+      "id": "liverpool-2",
+      "name": "Kelleher",
+      "clubId": "liverpool",
+      "position": "GK",
+      "priceTenths": 40,
+      "portrait": "/players/liverpool-2.png"
+    },
+    {
+      "id": "liverpool-3",
+      "name": "Van Dijk",
+      "clubId": "liverpool",
+      "position": "DEF",
+      "priceTenths": 55,
+      "portrait": "/players/liverpool-3.png"
+    },
+    {
+      "id": "liverpool-4",
+      "name": "Robertson",
+      "clubId": "liverpool",
+      "position": "DEF",
+      "priceTenths": 60,
+      "portrait": "/players/liverpool-4.png"
+    },
+    {
+      "id": "liverpool-5",
+      "name": "Mac Allister",
+      "clubId": "liverpool",
+      "position": "MID",
+      "priceTenths": 90,
+      "portrait": "/players/liverpool-5.png"
+    },
+    {
+      "id": "liverpool-6",
+      "name": "Szoboszlai",
+      "clubId": "liverpool",
+      "position": "MID",
+      "priceTenths": 55,
+      "portrait": "/players/liverpool-6.png"
+    },
+    {
+      "id": "liverpool-7",
+      "name": "Salah",
+      "clubId": "liverpool",
+      "position": "FWD",
+      "priceTenths": 120,
+      "portrait": "/players/liverpool-7.png"
+    },
+    {
+      "id": "liverpool-8",
+      "name": "Gakpo",
+      "clubId": "liverpool",
+      "position": "FWD",
+      "priceTenths": 70,
+      "portrait": "/players/liverpool-8.png"
+    }
+  ],
+  "gameweeks": [
+    {
+      "id": "gw-1",
+      "number": 1,
+      "label": "Gameweek 1",
+      "fixtures": [
+        {
+          "homeClubId": "madrid",
+          "awayClubId": "inter",
+          "kickoff": "2027-01-09T18:00:00Z"
+        },
+        {
+          "homeClubId": "barcelona",
+          "awayClubId": "liverpool",
+          "kickoff": "2027-01-09T18:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "gw-2",
+      "number": 2,
+      "label": "Gameweek 2",
+      "fixtures": [
+        {
+          "homeClubId": "madrid",
+          "awayClubId": "barcelona",
+          "kickoff": "2027-01-16T18:00:00Z"
+        },
+        {
+          "homeClubId": "inter",
+          "awayClubId": "liverpool",
+          "kickoff": "2027-01-16T18:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "gw-3",
+      "number": 3,
+      "label": "Gameweek 3",
+      "fixtures": [
+        {
+          "homeClubId": "liverpool",
+          "awayClubId": "madrid",
+          "kickoff": "2027-01-23T18:00:00Z"
+        },
+        {
+          "homeClubId": "inter",
+          "awayClubId": "barcelona",
+          "kickoff": "2027-01-23T18:00:00Z"
+        }
+      ]
+    }
+  ],
+  "performances": [
+    {
+      "id": "gw-1-courtois",
+      "gameweekId": "gw-1",
+      "playerId": "courtois",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 1,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-lunin",
+      "gameweekId": "gw-1",
+      "playerId": "lunin",
+      "minutes": 0,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-rudiger",
+      "gameweekId": "gw-1",
+      "playerId": "rudiger",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-trent",
+      "gameweekId": "gw-1",
+      "playerId": "trent",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-bellingham",
+      "gameweekId": "gw-1",
+      "playerId": "bellingham",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-valverde",
+      "gameweekId": "gw-1",
+      "playerId": "valverde",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-mbappe",
+      "gameweekId": "gw-1",
+      "playerId": "mbappe",
+      "minutes": 90,
+      "goals": 1,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-vini",
+      "gameweekId": "gw-1",
+      "playerId": "vini",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-barcelona-1",
+      "gameweekId": "gw-1",
+      "playerId": "barcelona-1",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-barcelona-2",
+      "gameweekId": "gw-1",
+      "playerId": "barcelona-2",
+      "minutes": 0,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-barcelona-3",
+      "gameweekId": "gw-1",
+      "playerId": "barcelona-3",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-barcelona-4",
+      "gameweekId": "gw-1",
+      "playerId": "barcelona-4",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 1,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-barcelona-5",
+      "gameweekId": "gw-1",
+      "playerId": "barcelona-5",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 1,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-barcelona-6",
+      "gameweekId": "gw-1",
+      "playerId": "barcelona-6",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-barcelona-7",
+      "gameweekId": "gw-1",
+      "playerId": "barcelona-7",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-barcelona-8",
+      "gameweekId": "gw-1",
+      "playerId": "barcelona-8",
+      "minutes": 90,
+      "goals": 1,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-inter-1",
+      "gameweekId": "gw-1",
+      "playerId": "inter-1",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-inter-2",
+      "gameweekId": "gw-1",
+      "playerId": "inter-2",
+      "minutes": 0,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-inter-3",
+      "gameweekId": "gw-1",
+      "playerId": "inter-3",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-inter-4",
+      "gameweekId": "gw-1",
+      "playerId": "inter-4",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-inter-5",
+      "gameweekId": "gw-1",
+      "playerId": "inter-5",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-inter-6",
+      "gameweekId": "gw-1",
+      "playerId": "inter-6",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 1,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-inter-7",
+      "gameweekId": "gw-1",
+      "playerId": "inter-7",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 1,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-inter-8",
+      "gameweekId": "gw-1",
+      "playerId": "inter-8",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-liverpool-1",
+      "gameweekId": "gw-1",
+      "playerId": "liverpool-1",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-liverpool-2",
+      "gameweekId": "gw-1",
+      "playerId": "liverpool-2",
+      "minutes": 0,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-liverpool-3",
+      "gameweekId": "gw-1",
+      "playerId": "liverpool-3",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-liverpool-4",
+      "gameweekId": "gw-1",
+      "playerId": "liverpool-4",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-liverpool-5",
+      "gameweekId": "gw-1",
+      "playerId": "liverpool-5",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-liverpool-6",
+      "gameweekId": "gw-1",
+      "playerId": "liverpool-6",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-liverpool-7",
+      "gameweekId": "gw-1",
+      "playerId": "liverpool-7",
+      "minutes": 90,
+      "goals": 1,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-1-liverpool-8",
+      "gameweekId": "gw-1",
+      "playerId": "liverpool-8",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-courtois",
+      "gameweekId": "gw-2",
+      "playerId": "courtois",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-lunin",
+      "gameweekId": "gw-2",
+      "playerId": "lunin",
+      "minutes": 0,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-rudiger",
+      "gameweekId": "gw-2",
+      "playerId": "rudiger",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-trent",
+      "gameweekId": "gw-2",
+      "playerId": "trent",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-bellingham",
+      "gameweekId": "gw-2",
+      "playerId": "bellingham",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-valverde",
+      "gameweekId": "gw-2",
+      "playerId": "valverde",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 1,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-mbappe",
+      "gameweekId": "gw-2",
+      "playerId": "mbappe",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-vini",
+      "gameweekId": "gw-2",
+      "playerId": "vini",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-barcelona-1",
+      "gameweekId": "gw-2",
+      "playerId": "barcelona-1",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-barcelona-2",
+      "gameweekId": "gw-2",
+      "playerId": "barcelona-2",
+      "minutes": 0,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-barcelona-3",
+      "gameweekId": "gw-2",
+      "playerId": "barcelona-3",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 1,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-barcelona-4",
+      "gameweekId": "gw-2",
+      "playerId": "barcelona-4",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-barcelona-5",
+      "gameweekId": "gw-2",
+      "playerId": "barcelona-5",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-barcelona-6",
+      "gameweekId": "gw-2",
+      "playerId": "barcelona-6",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-barcelona-7",
+      "gameweekId": "gw-2",
+      "playerId": "barcelona-7",
+      "minutes": 90,
+      "goals": 1,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-barcelona-8",
+      "gameweekId": "gw-2",
+      "playerId": "barcelona-8",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-inter-1",
+      "gameweekId": "gw-2",
+      "playerId": "inter-1",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-inter-2",
+      "gameweekId": "gw-2",
+      "playerId": "inter-2",
+      "minutes": 0,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-inter-3",
+      "gameweekId": "gw-2",
+      "playerId": "inter-3",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-inter-4",
+      "gameweekId": "gw-2",
+      "playerId": "inter-4",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-inter-5",
+      "gameweekId": "gw-2",
+      "playerId": "inter-5",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 1,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-inter-6",
+      "gameweekId": "gw-2",
+      "playerId": "inter-6",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 1,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-inter-7",
+      "gameweekId": "gw-2",
+      "playerId": "inter-7",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-inter-8",
+      "gameweekId": "gw-2",
+      "playerId": "inter-8",
+      "minutes": 90,
+      "goals": 1,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-liverpool-1",
+      "gameweekId": "gw-2",
+      "playerId": "liverpool-1",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-liverpool-2",
+      "gameweekId": "gw-2",
+      "playerId": "liverpool-2",
+      "minutes": 0,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-liverpool-3",
+      "gameweekId": "gw-2",
+      "playerId": "liverpool-3",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-liverpool-4",
+      "gameweekId": "gw-2",
+      "playerId": "liverpool-4",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-liverpool-5",
+      "gameweekId": "gw-2",
+      "playerId": "liverpool-5",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-liverpool-6",
+      "gameweekId": "gw-2",
+      "playerId": "liverpool-6",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 1,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-liverpool-7",
+      "gameweekId": "gw-2",
+      "playerId": "liverpool-7",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-2-liverpool-8",
+      "gameweekId": "gw-2",
+      "playerId": "liverpool-8",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-courtois",
+      "gameweekId": "gw-3",
+      "playerId": "courtois",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-lunin",
+      "gameweekId": "gw-3",
+      "playerId": "lunin",
+      "minutes": 0,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-rudiger",
+      "gameweekId": "gw-3",
+      "playerId": "rudiger",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-trent",
+      "gameweekId": "gw-3",
+      "playerId": "trent",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-bellingham",
+      "gameweekId": "gw-3",
+      "playerId": "bellingham",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 1,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-valverde",
+      "gameweekId": "gw-3",
+      "playerId": "valverde",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-mbappe",
+      "gameweekId": "gw-3",
+      "playerId": "mbappe",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-vini",
+      "gameweekId": "gw-3",
+      "playerId": "vini",
+      "minutes": 90,
+      "goals": 1,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-barcelona-1",
+      "gameweekId": "gw-3",
+      "playerId": "barcelona-1",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-barcelona-2",
+      "gameweekId": "gw-3",
+      "playerId": "barcelona-2",
+      "minutes": 0,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-barcelona-3",
+      "gameweekId": "gw-3",
+      "playerId": "barcelona-3",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-barcelona-4",
+      "gameweekId": "gw-3",
+      "playerId": "barcelona-4",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-barcelona-5",
+      "gameweekId": "gw-3",
+      "playerId": "barcelona-5",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-barcelona-6",
+      "gameweekId": "gw-3",
+      "playerId": "barcelona-6",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 1,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-barcelona-7",
+      "gameweekId": "gw-3",
+      "playerId": "barcelona-7",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-barcelona-8",
+      "gameweekId": "gw-3",
+      "playerId": "barcelona-8",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-inter-1",
+      "gameweekId": "gw-3",
+      "playerId": "inter-1",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-inter-2",
+      "gameweekId": "gw-3",
+      "playerId": "inter-2",
+      "minutes": 0,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-inter-3",
+      "gameweekId": "gw-3",
+      "playerId": "inter-3",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-inter-4",
+      "gameweekId": "gw-3",
+      "playerId": "inter-4",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-inter-5",
+      "gameweekId": "gw-3",
+      "playerId": "inter-5",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 1,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-inter-6",
+      "gameweekId": "gw-3",
+      "playerId": "inter-6",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-inter-7",
+      "gameweekId": "gw-3",
+      "playerId": "inter-7",
+      "minutes": 90,
+      "goals": 1,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-inter-8",
+      "gameweekId": "gw-3",
+      "playerId": "inter-8",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": true,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-liverpool-1",
+      "gameweekId": "gw-3",
+      "playerId": "liverpool-1",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-liverpool-2",
+      "gameweekId": "gw-3",
+      "playerId": "liverpool-2",
+      "minutes": 0,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-liverpool-3",
+      "gameweekId": "gw-3",
+      "playerId": "liverpool-3",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-liverpool-4",
+      "gameweekId": "gw-3",
+      "playerId": "liverpool-4",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-liverpool-5",
+      "gameweekId": "gw-3",
+      "playerId": "liverpool-5",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 1,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-liverpool-6",
+      "gameweekId": "gw-3",
+      "playerId": "liverpool-6",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-liverpool-7",
+      "gameweekId": "gw-3",
+      "playerId": "liverpool-7",
+      "minutes": 90,
+      "goals": 0,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    {
+      "id": "gw-3-liverpool-8",
+      "gameweekId": "gw-3",
+      "playerId": "liverpool-8",
+      "minutes": 90,
+      "goals": 1,
+      "assists": 0,
+      "cleanSheet": false,
+      "yellowCards": 1,
+      "redCards": 0
+    }
+  ],
+  "fantasyTeams": [
+    {
+      "id": "demo-1",
+      "name": "The Green Eleven",
+      "managerName": "Demo Manager 1",
+      "favoriteClubId": "madrid",
+      "playerIds": [
+        "courtois",
+        "rudiger",
+        "trent",
+        "barcelona-3",
+        "barcelona-4",
+        "barcelona-5",
+        "inter-5",
+        "inter-6",
+        "inter-7",
+        "liverpool-7",
+        "liverpool-8"
+      ],
+      "captainId": "liverpool-8",
+      "seasonStarted": true,
+      "lastRevealedGameweek": 0,
+      "isDemo": true
+    },
+    {
+      "id": "demo-2",
+      "name": "European Dream",
+      "managerName": "Demo Manager 2",
+      "favoriteClubId": "barcelona",
+      "playerIds": [
+        "barcelona-1",
+        "barcelona-3",
+        "barcelona-4",
+        "inter-3",
+        "inter-4",
+        "inter-5",
+        "liverpool-5",
+        "liverpool-6",
+        "liverpool-7",
+        "mbappe",
+        "vini"
+      ],
+      "captainId": "vini",
+      "seasonStarted": true,
+      "lastRevealedGameweek": 0,
+      "isDemo": true
+    },
+    {
+      "id": "demo-3",
+      "name": "Armband United",
+      "managerName": "Demo Manager 3",
+      "favoriteClubId": "inter",
+      "playerIds": [
+        "inter-1",
+        "inter-3",
+        "inter-4",
+        "liverpool-3",
+        "liverpool-4",
+        "liverpool-5",
+        "bellingham",
+        "valverde",
+        "mbappe",
+        "barcelona-7",
+        "barcelona-8"
+      ],
+      "captainId": "barcelona-8",
+      "seasonStarted": true,
+      "lastRevealedGameweek": 0,
+      "isDemo": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+@if (loading()) {
+  <p role="status" class="notice">Loading the competition…</p>
+}
+@if (error()) {
+  <div role="alert" class="notice">
+    <p>{{ error() }}</p>
+    <button class="button mt-4" (click)="retry.emit()">Try again</button>
+  </div>
+}

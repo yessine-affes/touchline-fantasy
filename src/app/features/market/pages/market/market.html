@@ -1,0 +1,107 @@
+<section class="py-10">
+  <p class="eyebrow">THE PLAYER MARKET</p>
+  <h1 class="page-title">SCOUT YOUR <em>NEXT ELEVEN.</em></h1>
+  <p class="mt-4 text-sm text-stone-300">
+    Up to 15 players. €100m including substitutes. At most four players from each club.
+  </p>
+  <app-load-state
+    [loading]="catalog.loading()"
+    [error]="catalog.error()"
+    (retry)="catalog.load()"
+  />
+  <app-load-state
+    [loading]="squad.teams.loading()"
+    [error]="squad.teams.loadError()"
+    (retry)="squad.teams.restore()"
+  />
+  @if (!squad.teams.loading() && !squad.teams.loadError() && !squad.teams.team()) {
+    <p class="notice">
+      <a routerLink="/fantasy/new" class="text-lime-200 underline">Create your team</a> to start
+      selecting players. You can browse the market now.
+    </p>
+  }
+  <app-budget-summary />
+  @if (squad.teams.team()) {
+    <a routerLink="/fantasy/squad" class="text-sm text-lime-200">View your squad on the pitch →</a>
+  }
+  @if (!catalog.loading() && !catalog.error()) {
+    <div class="surface my-6 grid gap-4 p-4 md:grid-cols-3">
+      <label class="text-xs"
+        >Search players<input
+          #search
+          class="identity-input mt-2"
+          type="search"
+          placeholder="Player name"
+          [value]="query()"
+          (input)="query.set(search.value)"
+      /></label>
+      <label class="text-xs"
+        >Position<select
+          aria-label="Position"
+          #position
+          class="identity-input mt-2"
+          [value]="role()"
+          (change)="role.set(position.value)"
+        >
+          <option value="">All positions</option>
+          @for (pos of squad.positions; track pos) {
+            <option [value]="pos">{{ pos | positionLabel }}</option>
+          }
+        </select></label
+      >
+      <label class="text-xs"
+        >Sort by<select
+          aria-label="Sort by"
+          #sort
+          class="identity-input mt-2"
+          [value]="order()"
+          (change)="order.set(sort.value)"
+        >
+          <option value="name">Name</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+        </select></label
+      >
+    </div>
+    <div class="my-5 flex flex-wrap gap-2" aria-label="Filter players by club">
+      <button
+        class="filter"
+        [class.active]="!clubId()"
+        [attr.aria-pressed]="!clubId()"
+        (click)="clubId.set('')"
+      >
+        All clubs
+      </button>
+      @for (club of catalog.competitionClubs(); track club.id) {
+        <button
+          class="filter"
+          [class.active]="clubId() === club.id"
+          [attr.aria-pressed]="clubId() === club.id"
+          (click)="clubId.set(club.id)"
+        >
+          {{ club.name }}
+        </button>
+      }
+    </div>
+    <p class="mb-4 text-xs text-stone-400">
+      {{ visible().length }} players · Demo prices and club allocations
+    </p>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      @for (player of visible(); track player.id) {
+        <app-player-card
+          [player]="player"
+          [clubName]="clubName(player.clubId)"
+          [selected]="squad.allIds().includes(player.id)"
+          [reason]="squad.reason(player)"
+          (toggle)="squad.ids().includes(player.id) ? squad.remove(player.id) : squad.add(player)"
+        />
+      } @empty {
+        <div class="notice">
+          <p>No players are available for this club.</p>
+          <p class="mt-2">Try another name, position or club.</p>
+          <button class="button secondary mt-4" (click)="resetFilters()">Clear filters</button>
+        </div>
+      }
+    </div>
+  }
+</section>

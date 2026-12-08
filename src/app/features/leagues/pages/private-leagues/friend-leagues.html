@@ -1,0 +1,150 @@
+<section class="py-10">
+  <p class="eyebrow">FRIENDS. RIVALRIES. BRAGGING RIGHTS.</p>
+  <h1 class="page-title">YOUR <em>LEAGUES.</em></h1>
+  <p class="my-5 max-w-3xl text-sm leading-7 text-stone-300">
+    Create a private league or enter a friend's invite code. Everyone uses the same gameweek. The
+    creator reveals results once all teams have a valid starting XI and captain.
+  </p>
+  @if (!teams.loading() && !teams.team()) {
+    <p class="notice">
+      Create your team before creating or joining a league.
+      <a class="underline" routerLink="/fantasy/new">Create team →</a>
+    </p>
+  }
+  @if (teams.team()?.seasonStarted) {
+    <p class="notice">
+      Your season has started. You can view your leagues, but new memberships are closed.
+    </p>
+  }
+  <div class="grid gap-4 md:grid-cols-2">
+    <form appFocusInvalid [formGroup]="createForm" (ngSubmit)="create()" class="surface p-5">
+      <label class="display text-2xl" for="league-name">Create a league</label
+      ><input
+        id="league-name"
+        class="my-4 w-full border border-white/30 bg-transparent p-3"
+        formControlName="name"
+        placeholder="Friday Night League"
+        maxlength="40"
+        [attr.aria-invalid]="createForm.controls.name.touched && createForm.controls.name.invalid"
+      />
+      @if (createForm.controls.name.touched && createForm.invalid) {
+        <p class="mb-3 text-sm text-red-300">Use 3–40 characters for the league name.</p>
+      }
+      <button class="button" [disabled]="busy() || !teams.team() || teams.team()?.seasonStarted">
+        Create league
+      </button>
+    </form>
+    <form appFocusInvalid [formGroup]="joinForm" (ngSubmit)="join()" class="surface p-5">
+      <label class="display text-2xl" for="invite-code">Join friends</label
+      ><input
+        id="invite-code"
+        class="my-4 w-full border border-white/30 bg-transparent p-3 uppercase"
+        formControlName="code"
+        placeholder="12-character invite code"
+        maxlength="12"
+        [attr.aria-invalid]="joinForm.controls.code.touched && joinForm.invalid"
+      />
+      @if (joinForm.controls.code.touched && joinForm.invalid) {
+        <p class="mb-3 text-sm text-red-300">Enter the 12-character invite code.</p>
+      }
+      <button
+        class="button secondary"
+        [disabled]="busy() || !teams.team() || teams.team()?.seasonStarted"
+      >
+        Join league
+      </button>
+    </form>
+  </div>
+  @if (error()) {
+    <div class="notice" role="alert">
+      {{ error() }}
+      <button class="underline" (click)="load()" [disabled]="busy()">Retry loading</button>
+    </div>
+  }
+  <p class="my-4 text-sm text-lime-200" role="status">{{ message() }}</p>
+  @if (loading()) {
+    <p class="notice">Loading leagues…</p>
+  } @else if (!leagues().length && !error()) {
+    <p class="notice">No leagues yet. Create one and share its invite code with your friends.</p>
+  }
+  <div class="my-6 flex flex-wrap gap-3" aria-label="Your private leagues">
+    @for (league of leagues(); track league.id) {
+      <button
+        class="filter"
+        [attr.aria-pressed]="detail()?.id === league.id"
+        (click)="select(league.id)"
+        [disabled]="busy()"
+      >
+        {{ league.name }} · {{ league.memberCount }}
+      </button>
+    }
+  </div>
+  @if (detail(); as league) {
+    <section class="surface p-5 md:p-8" aria-label="Private league leaderboard">
+      <div class="flex flex-wrap items-start justify-between gap-5">
+        <div>
+          <p class="eyebrow">PRIVATE LEAGUE · GAMEWEEK {{ league.gameweek }} / 3</p>
+          <h2 class="display mt-3 text-3xl break-words">{{ league.name }}</h2>
+        </div>
+        <button class="button secondary" (click)="select(league.id)" [disabled]="busy()">
+          Refresh standings
+        </button>
+      </div>
+      @if (!league.gameweek) {
+        <div class="my-5 flex flex-wrap items-center gap-3 text-sm">
+          <span>Invite code:</span
+          ><code class="select-all break-all rounded bg-white/10 p-3">{{ league.code }}</code
+          ><button class="filter" (click)="copy(league.code)">Copy invite code</button>
+        </div>
+        <p class="my-4 text-sm text-stone-300">
+          Invite friends before revealing Gameweek 1. The first reveal closes joining and locks
+          every member's squad for the three-gameweek season.
+        </p>
+      }
+      <table class="my-6 w-full table-fixed text-left text-sm">
+        <caption class="sr-only">
+          {{
+            league.name
+          }}
+          standings through gameweek
+          {{
+            league.gameweek
+          }}
+        </caption>
+        <thead class="border-b border-white/20">
+          <tr>
+            <th class="w-12 pb-3">Rank</th>
+            <th class="pb-3">Team / Manager</th>
+            <th class="w-14 text-right pb-3">Latest</th>
+            <th class="w-14 text-right pb-3">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of league.rows; track row.id) {
+            <tr class="border-b border-white/10" [class.text-lime-200]="row.isYou">
+              <td class="py-5">{{ league.gameweek ? row.rank : '—' }}</td>
+              <th class="break-words py-5 pr-2 font-normal">
+                <span class="display text-xl">{{ row.name }}</span
+                ><span class="mt-1 block text-xs"
+                  >{{ row.managerName }}{{ row.isYou ? ' · You' : '' }} ·
+                  {{ row.ready ? 'Ready' : 'Finish squad & captain' }}</span
+                >
+              </th>
+              <td class="text-right">{{ row.latest }}</td>
+              <td class="text-right font-bold">{{ row.total }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      @if (league.isOwner && league.gameweek < 3) {
+        <button class="button" (click)="advance(league)" [disabled]="busy()">
+          {{ busy() ? 'Saving…' : 'Reveal Gameweek ' + (league.gameweek + 1) }}
+        </button>
+      } @else if (league.gameweek === 3) {
+        <p class="text-sm text-lime-200">Season complete. These are your final standings.</p>
+      } @else {
+        <p class="text-sm text-stone-300">The league creator will reveal the next gameweek.</p>
+      }
+    </section>
+  }
+</section>

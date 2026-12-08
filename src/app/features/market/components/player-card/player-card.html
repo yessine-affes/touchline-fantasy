@@ -1,0 +1,29 @@
+<article class="surface flex h-full flex-col p-5" [class.picked]="selected()">
+  <div class="flex items-center justify-between">
+    <span class="text-xs text-lime-200">{{ player().position | positionLabel }}</span><img
+      [src]="'/crests/' + player().clubId + '.png'"
+      [alt]="clubName()"
+      class="h-8 w-8 object-contain"
+    />
+  </div>
+  <div class="my-4"><app-fantasy-player-card [player]="player()" /></div>
+  <h2 class="display text-2xl">{{ player().name }}</h2>
+  <div class="my-3 flex justify-between gap-3 text-xs text-stone-400">
+    <span>{{ clubName() }}</span><strong class="text-stone-100"
+      >{{ player().priceTenths / 10 | currency: 'EUR' : 'symbol' : '1.1-1' }}m</strong
+    >
+  </div>
+  <button
+    class="button mt-auto w-full"
+    [class.secondary]="selected()"
+    [disabled]="!!reason()"
+    [attr.aria-label]="(selected() ? 'Remove ' : 'Add ') + player().name"
+    [attr.aria-describedby]="'reason-' + player().id"
+    (click)="toggle.emit()"
+  >
+    {{ selected() ? '✓ Selected · Remove' : '+ Add to squad' }}
+  </button>
+  <p [id]="'reason-' + player().id" class="mt-3 text-xs leading-5 text-stone-400">
+    {{ reason() }}
+  </p>
+</article>

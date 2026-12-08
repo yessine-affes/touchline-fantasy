@@ -1,0 +1,44 @@
+{
+  "name": "touchline-fantasy",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve --host 127.0.0.1 --port 4300 --proxy-config proxy.conf.json",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "playwright test",
+    "api": "node server/api.cjs",
+    "dev": "node scripts/dev.cjs",
+    "db:reset": "node scripts/reset-db.cjs",
+    "db:sync-clubs": "node scripts/sync-clubs.cjs",
+    "test:seed": "node --test tests/seed.test.cjs",
+    "test:api": "node --test tests/api.test.cjs",
+    "test:rules": "node --experimental-strip-types --test tests/squad-rules.test.cjs tests/captain-rules.test.cjs tests/scoring.test.cjs tests/standings.test.cjs tests/substitutes.test.cjs",
+    "check": "npm run test:seed && npm run test:rules && npm run test:api && npm run build && npm test",
+    "db:sync-portraits": "node scripts/sync-portraits.cjs"
+  },
+  "private": true,
+  "packageManager": "npm@10.9.9",
+  "dependencies": {
+    "@angular/common": "^22.2.0",
+    "@angular/compiler": "^22.2.0",
+    "@angular/core": "^22.2.0",
+    "@angular/forms": "^22.2.0",
+    "@angular/platform-browser": "^22.2.0",
+    "@angular/router": "^22.2.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "postcss": "^8.5.33",
+    "rxjs": "~7.8.0",
+    "tailwindcss": "^4.3.5",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.2.7",
+    "@angular/cli": "^22.2.7",
+    "@angular/compiler-cli": "^22.2.0",
+    "@playwright/test": "^1.65.1",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "json-server": "0.17.4"
+  }
+}

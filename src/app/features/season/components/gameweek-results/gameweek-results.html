@@ -1,0 +1,52 @@
+<div class="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+  @for (row of rows(); track row.player.id) {
+    <article class="surface p-5" [class.border-lime-300]="row.captain">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-xs text-stone-400">{{ row.player.position | positionLabel }}</p>
+          <h3 class="display mt-1 text-2xl">
+            {{ row.player.name }}
+            @if (row.substitute) {
+              <small> · AUTO SUB</small>
+            }
+            @if (row.captain) {
+              <span class="text-lime-200" aria-label="Captain">Ⓒ</span>
+            }
+          </h3>
+        </div>
+        <p class="display text-3xl text-lime-200">
+          {{ row.total }} <span class="text-sm">pts</span>
+        </p>
+      </div>
+      <p class="mt-3 text-xs text-stone-400">
+        {{ row.performance.minutes }} min · {{ row.performance.goals }} goals ·
+        {{ row.performance.assists }} assists
+      </p>
+      <details class="mt-4 border-t border-white/10 pt-3 text-xs">
+        <summary class="cursor-pointer text-lime-200">
+          Points breakdown for {{ row.player.name }}
+        </summary>
+        <dl class="mt-3 grid grid-cols-2 gap-2">
+          <dt>Appearance</dt>
+          <dd class="text-right">{{ row.points.appearance }}</dd>
+          <dt>Goals</dt>
+          <dd class="text-right">{{ row.points.goals }}</dd>
+          <dt>Assists</dt>
+          <dd class="text-right">{{ row.points.assists }}</dd>
+          <dt>Clean sheet</dt>
+          <dd class="text-right">{{ row.points.cleanSheet }}</dd>
+          <dt>
+            Cards ({{ row.performance.yellowCards }} yellow / {{ row.performance.redCards }} red)
+          </dt>
+          <dd class="text-right">{{ row.points.cards }}</dd>
+          <dt>Base total</dt>
+          <dd class="text-right">{{ row.points.total }}</dd>
+          @if (row.captain) {
+            <dt>Captain ×2</dt>
+            <dd class="text-right">{{ row.total }}</dd>
+          }
+        </dl>
+      </details>
+    </article>
+  }
+</div>

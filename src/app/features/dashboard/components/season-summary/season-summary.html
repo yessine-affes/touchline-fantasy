@@ -1,0 +1,64 @@
+<app-load-state [loading]="season.loading()" [error]="season.error()" (retry)="season.load()" />
+@if (season.squad.ready()) {
+  <div class="mt-8 grid gap-4 sm:grid-cols-3">
+    <article class="surface p-6" aria-label="Dashboard total">
+      <p class="eyebrow">SEASON POINTS</p>
+      <p class="display mt-3 text-5xl text-lime-200">{{ valid() ? season.total() : '—' }}</p>
+      <p class="mt-3 text-xs text-stone-400">
+        {{ season.revealed() }} / {{ season.weeks().length }} gameweeks revealed
+      </p>
+    </article>
+    <article class="surface p-6" aria-label="Latest gameweek points">
+      <p class="eyebrow">LATEST GAMEWEEK</p>
+      <p class="display mt-3 text-5xl">{{ latest() !== null ? latest() : '—' }}</p>
+      <p class="mt-3 text-xs text-stone-400">
+        {{ season.revealed() ? 'Gameweek ' + season.revealed() : 'Awaiting kick-off' }}
+      </p>
+    </article>
+    <article class="surface p-6" aria-label="Your league rank">
+      <p class="eyebrow">LEAGUE POSITION</p>
+      <p class="display mt-3 text-5xl">
+        {{ season.revealed() && league.ready() ? league.yourRow()?.rank : '—' }}
+      </p>
+      <p class="mt-3 text-xs text-stone-400">
+        {{ league.ready() ? 'Of ' + league.rows().length + ' teams' : 'Standings unavailable' }}
+      </p>
+    </article>
+  </div>
+  @if (season.loaded() && !season.error() && !season.historyValid()) {
+    <p class="notice" role="alert">
+      Your revealed performance facts are incomplete. Reload results before relying on
+      totals.<button class="button mt-3" (click)="season.load()">Reload results</button>
+    </p>
+  }
+  @if (season.revealed() && valid()) {
+    <section class="surface mt-5 p-6" aria-label="Gameweek history">
+      <h2 class="display text-2xl">YOUR SEASON SO FAR.</h2>
+      <div class="mt-4 grid gap-3 sm:grid-cols-3">
+        @for (week of league.completedWeeks(); track week.id) {
+          <div class="border-l-2 border-lime-200 pl-4">
+            <p class="text-xs text-stone-400">{{ week.label }}</p>
+            <p class="display mt-1 text-3xl">{{ season.weekTotal(week.id) }} pts</p>
+          </div>
+        }
+      </div>
+      @if (best(); as player) {
+        <p class="mt-5 text-sm text-stone-300">
+          Latest standout: <strong class="text-lime-200">{{ player.player.name }}</strong> ·
+          {{ player.total }} points{{ player.captain ? ' including captain bonus' : '' }}.
+        </p>
+      }
+    </section>
+  }
+  <div class="surface mt-5 flex flex-wrap items-center justify-between gap-5 p-6">
+    <div>
+      <p class="eyebrow">
+        {{ season.squad.locked() && !season.next() ? 'FULL TIME' : 'YOUR NEXT MOVE' }}
+      </p>
+      <h2 class="display mt-2 text-2xl">{{ nextAction().label }}</h2>
+      <p class="mt-2 text-xs text-stone-400">{{ nextAction().hint }}</p>
+    </div>
+    <a class="button" [routerLink]="nextAction().path">{{ nextAction().button }} →</a>
+  </div>
+  <app-league-table />
+}

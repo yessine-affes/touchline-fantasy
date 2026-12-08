@@ -1,0 +1,159 @@
+<section class="py-10">
+  <p class="eyebrow">THREE WEEKS. EVERY POINT COUNTS.</p>
+  <h1 class="page-title">YOUR SEASON. <em>IN PLAY.</em></h1>
+  <p class="mt-4 max-w-2xl text-sm leading-7 text-stone-300">
+    A fictional three-gameweek competition. Reveal each week's prepared results at your own pace and
+    see exactly how your eleven earned their points.
+  </p>
+  <app-load-state
+    [loading]="squad.teams.loading()"
+    [error]="squad.teams.loadError()"
+    (retry)="squad.teams.restore()"
+  />
+  <app-load-state
+    [loading]="squad.catalog.loading()"
+    [error]="squad.catalog.error()"
+    (retry)="squad.catalog.load()"
+  />
+  @if (!squad.teams.loading() && !squad.teams.loadError() && !squad.teams.team()) {
+    <p class="notice">Create a team, save eleven players and choose a captain to begin.</p>
+    <a class="button" routerLink="/fantasy/new">Create your team →</a>
+  }
+  @if (squad.ready()) {
+    <div class="surface mt-8 p-6 md:p-8">
+      @if (!squad.locked()) {
+        <p class="eyebrow">BEFORE KICK-OFF</p>
+        <h2 class="display mt-3 text-3xl">Ready to commit your eleven?</h2>
+        <p class="mt-3 text-sm leading-7 text-stone-300">
+          Starting the season locks your saved squad and captain for all three gameweeks. You can
+          still edit your team name and favourite club.
+        </p>
+        @if (!season.readyToStart()) {
+          <p class="notice">
+            Save a complete squad, choose a captain, and save or restore any unsaved squad changes
+            first.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-4 text-sm text-lime-200">
+            <a routerLink="/fantasy/squad">Review squad →</a
+            ><a routerLink="/fantasy/captain">Choose captain →</a>
+          </div>
+        }
+        <button
+          class="button mt-5"
+          [disabled]="!season.readyToStart() || squad.teams.saving()"
+          (click)="season.start()"
+        >
+          {{ squad.teams.saving() ? 'Saving…' : 'Start season & lock squad' }}
+        </button>
+      } @else {
+        <div class="flex flex-wrap items-start justify-between gap-6">
+          <div>
+            <p class="eyebrow">{{ season.next() ? 'SEASON IN PROGRESS' : 'SEASON COMPLETE' }}</p>
+            <h2 class="display mt-3 text-4xl">
+              {{ season.revealed() }} / {{ season.weeks().length }} gameweeks
+            </h2>
+            <p class="mt-3 text-xs text-stone-400">
+              Squad and captain locked · Reloading keeps your progress.
+            </p>
+          </div>
+          <div aria-label="Season total">
+            <p class="eyebrow">TOTAL POINTS</p>
+            <p class="display mt-2 text-5xl text-lime-200">
+              {{ season.historyValid() ? season.total() : '—' }}
+            </p>
+          </div>
+        </div>
+        @if (season.next(); as next) {
+          <button
+            class="button mt-6"
+            [disabled]="squad.teams.saving() || season.loading() || !!season.error()"
+            (click)="reveal()"
+          >
+            {{ squad.teams.saving() ? 'Saving…' : 'Reveal ' + next.label }}
+          </button>
+        } @else {
+          <p class="mt-5 text-sm text-lime-200">
+            Full time. All three results are in. Review any gameweek below.
+          </p>
+        }
+      }
+    </div>
+    @if (squad.teams.saveError()) {
+      <p role="alert" class="notice">{{ squad.teams.saveError() }}</p>
+    }
+    <p role="status" class="mt-4 text-sm text-lime-200">{{ season.message() }}</p>
+    <app-load-state [loading]="season.loading()" [error]="season.error()" (retry)="season.load()" />
+    @if (season.loaded() && !season.error() && !season.historyValid()) {
+      <div class="notice" role="alert">
+        Saved results have incomplete performance data. Totals are unavailable until the facts are
+        corrected.<button class="button mt-3" (click)="season.load()">Reload facts</button>
+      </div>
+    }
+    <nav class="mt-8 flex flex-wrap gap-3" aria-label="Gameweeks">
+      @for (week of season.weeks(); track week.id) {
+        <button
+          class="filter"
+          [class.active]="selectedWeek()?.id === week.id"
+          [attr.aria-pressed]="selectedWeek()?.id === week.id"
+          (click)="selected.set(week.number)"
+        >
+          {{ week.label }} · {{ week.number <= season.revealed() ? 'Revealed' : 'Upcoming' }}
+        </button>
+      }
+    </nav>
+    @if (selectedWeek(); as week) {
+      <div class="mt-7 flex flex-wrap items-end justify-between gap-3">
+        <h2 class="display text-3xl">{{ week.label }}</h2>
+        @if (week.number <= season.revealed() && season.historyValid()) {
+          <p class="display text-3xl text-lime-200" aria-label="Gameweek total">
+            {{ season.weekTotal(week.id) }} pts
+          </p>
+        }
+      </div>
+      <div class="mt-4 grid gap-3 md:grid-cols-2">
+        @for (fixture of week.fixtures; track fixture.homeClubId) {
+          <div class="surface p-4">
+            <p class="text-sm">
+              {{ club(fixture.homeClubId) }} <span class="text-stone-500">vs</span>
+              {{ club(fixture.awayClubId) }}
+            </p>
+            <p class="mt-2 text-xs text-stone-400">
+              {{ fixture.kickoff | date: 'dd MMM, HH:mm' }} · Demo fixture
+            </p>
+          </div>
+        }
+      </div>
+      @if (week.number <= season.revealed()) {
+        @if (season.historyValid()) {
+          <app-gameweek-results [weekId]="week.id" />
+        }
+      } @else {
+        <p class="notice">
+          Results are hidden.
+          {{
+            squad.locked()
+              ? 'Reveal gameweeks in order using the button above.'
+              : 'Start your season when your squad is ready.'
+          }}
+        </p>
+      }
+    }
+  }
+  <details class="surface mt-8 p-5">
+    <summary class="cursor-pointer text-sm text-lime-200">How points work</summary>
+    <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-stone-300">
+      <li>Appearance: 1 point for 1–59 minutes; 2 points for 60 minutes or more.</li>
+      <li>Each goal: goalkeeper or defender 6; midfielder 5; forward 4.</li>
+      <li>Each assist: 3 points.</li>
+      <li>
+        Clean sheet with at least 60 minutes: goalkeeper or defender 4; midfielder 1; forward 0.
+      </li>
+      <li>Each yellow card: −1; each red card: −3. These deductions add together.</li>
+      <li>Your captain's final total is doubled, including zero or negative scores.</li>
+    </ul>
+    <p class="mt-4 text-xs text-stone-400">
+      Simplified course rules: no substitutes, transfers, bonus points, saves or goals-conceded
+      deductions. Results are prepared demo data, not live football scores.
+    </p>
+  </details>
+</section>

@@ -1,0 +1,68 @@
+@if (squad.ready()) {
+  <section class="surface my-6 p-5" aria-label="Squad budget and progress">
+    <div class="flex flex-wrap items-start justify-between gap-5">
+      <div>
+        <p class="eyebrow">
+          {{ squad.locked() ? 'SQUAD LOCKED' : squad.dirty() ? 'UNSAVED DRAFT' : 'SAVED SQUAD' }}
+        </p>
+        <strong class="display text-3xl">{{ squad.allIds().length }} / 15 players</strong>
+      </div>
+      <div>
+        <p class="text-xs text-stone-400">Remaining budget</p>
+        <strong class="display text-3xl" [class.text-red-300]="squad.remaining() < 0"
+          >{{ squad.remaining() / 10 | currency: 'EUR' : 'symbol' : '1.1-1' }}m</strong
+        >
+      </div>
+      <div>
+        <p class="text-xs text-stone-400">Spent of €100m</p>
+        <strong class="display text-3xl"
+          >{{ squad.spent() / 10 | currency: 'EUR' : 'symbol' : '1.1-1' }}m</strong
+        >
+      </div>
+    </div>
+    <div class="mt-4 flex flex-wrap gap-2">
+      @for (position of squad.positions; track position) {
+        <span class="rounded border border-white/20 px-3 py-2 text-xs"
+          >{{ position | positionLabel }} {{ squad.counts()[position] }} /
+          {{ squad.limits[position] }}</span
+        >
+      }
+    </div>
+    <div class="mt-5 flex flex-wrap items-center gap-3">
+      <button
+        class="button"
+        (click)="squad.save()"
+        [disabled]="squad.teams.saving() || squad.locked() || !squad.dirty() || !!squad.error()"
+      >
+        {{ squad.teams.saving() ? 'Saving…' : 'Save squad' }}
+      </button>
+      <button
+        class="button secondary"
+        (click)="squad.reset()"
+        [disabled]="!squad.dirty() || squad.teams.saving()"
+      >
+        Restore saved squad
+      </button>
+      <span class="text-xs text-stone-300">{{
+        squad.complete()
+          ? 'Your starting XI is complete.'
+          : 'Select 11 starters and up to 4 substitutes. Drafts can be saved.'
+      }}</span>
+    </div>
+    @if (squad.dirty()) {
+      <p class="mt-3 text-xs text-amber-200">
+        Save before reloading. Your draft stays with you as you browse the app.
+      </p>
+    }
+    @if (squad.locked()) {
+      <p class="mt-3 text-sm">Your season has started. Squad changes are locked.</p>
+    }
+    @if (squad.error()) {
+      <p role="alert" class="mt-3 text-sm text-red-300">{{ squad.error() }}</p>
+    }
+    @if (squad.teams.saveError()) {
+      <p role="alert" class="mt-3 text-sm text-red-300">{{ squad.teams.saveError() }}</p>
+    }
+    <p role="status" class="mt-3 text-sm text-lime-200">{{ squad.message() }}</p>
+  </section>
+}

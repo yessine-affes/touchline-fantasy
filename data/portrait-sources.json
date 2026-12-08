@@ -1,0 +1,146 @@
+[
+  {
+    "id": "barcelona-1",
+    "name": "Ter Stegen",
+    "url": "https://www.fcbarcelona.com/photo-resources/2023/10/04/b0033e0e-48a9-416e-ba12-f4c961e527ac/mini_01-MARC-ANDRE_TER_STEGEN.png?height=790&width=670",
+    "file": "/players/barcelona-1.png"
+  },
+  {
+    "id": "barcelona-2",
+    "name": "Iñaki Peña",
+    "url": "https://www.fcbarcelona.com/photo-resources/2023/09/29/329da5c8-7969-46c7-b9ad-ef64d6e49072/mini_26-INAKI_PENA.png?height=790&width=670",
+    "file": "/players/barcelona-2.png"
+  },
+  {
+    "id": "barcelona-3",
+    "name": "Koundé",
+    "url": "https://www.fcbarcelona.com/photo-resources/2023/10/03/a4466cba-e10b-4f1c-b4fd-a6fe9a5b8b7b/mini_23-JULES_KOUNDE.png?height=790&width=670",
+    "file": "/players/barcelona-3.png"
+  },
+  {
+    "id": "barcelona-4",
+    "name": "Balde",
+    "url": "https://www.fcbarcelona.com/photo-resources/2023/10/03/1384dd99-ed4d-40f7-91e7-463f70fbc541/mini_202209_Fitxes_App_1920x1080_01_ALEJANDRO-BALDE.png?height=790&width=670",
+    "file": "/players/barcelona-4.png"
+  },
+  {
+    "id": "barcelona-5",
+    "name": "Pedri",
+    "url": "https://www.fcbarcelona.com/photo-resources/2023/10/04/de9aeea0-9ac0-4f64-b298-4fcc1d36a292/mini_08-PEDRI.png?height=790&width=670",
+    "file": "/players/barcelona-5.png"
+  },
+  {
+    "id": "barcelona-6",
+    "name": "Gavi",
+    "url": "https://www.fcbarcelona.com/photo-resources/2023/10/04/d78dbb69-390a-4540-9d0b-be36b46534f3/mini_30-GAVI.png?height=790&width=670",
+    "file": "/players/barcelona-6.png"
+  },
+  {
+    "id": "barcelona-7",
+    "name": "Lamine Yamal",
+    "url": "https://www.fcbarcelona.com/photo-resources/2026/07/21/d8c055dc-f43e-4125-9789-34c86fb99a1c/10-Lamine.png?width=670&height=790",
+    "file": "/players/barcelona-7.png"
+  },
+  {
+    "id": "barcelona-8",
+    "name": "Raphinha",
+    "url": "https://www.fcbarcelona.com/photo-resources/2022/11/02/a82e5b51-cf1d-48ca-872f-753ab665386a/mini_22-RAPHINHA.png?height=790&width=670",
+    "file": "/players/barcelona-8.png"
+  },
+  {
+    "id": "inter-1",
+    "name": "Sommer",
+    "url": "https://intermilan.bynder.com/transform/c9b8304b-e291-404a-bfe3-dbc1f43a93b3/Sommer_2x?format=png",
+    "file": "/players/inter-1.png"
+  },
+  {
+    "id": "inter-2",
+    "name": "Martínez",
+    "url": "https://intermilan.bynder.com/asset/31c59b08-a38e-404a-9eb8-1d83710fd752/thumbnail/webimage-Martinez_2x",
+    "file": "/players/inter-2.png"
+  },
+  {
+    "id": "inter-3",
+    "name": "Bastoni",
+    "url": "https://intermilan.bynder.com/asset/33057487-df5f-48e2-9279-b31395b76e24/thumbnail/webimage-Bastoni_2x",
+    "file": "/players/inter-3.png"
+  },
+  {
+    "id": "inter-4",
+    "name": "Dimarco",
+    "url": "https://intermilan.bynder.com/asset/a94acaee-d896-493e-a368-6f0f35fa2ac5/thumbnail/webimage-Dimarco_2x",
+    "file": "/players/inter-4.png"
+  },
+  {
+    "id": "inter-5",
+    "name": "Barella",
+    "url": "https://intermilan.bynder.com/asset/47019cb2-0be6-4b3a-b11a-9d3d017e0ac9/thumbnail/webimage-Barella_2x",
+    "file": "/players/inter-5.png"
+  },
+  {
+    "id": "inter-6",
+    "name": "Çalhanoğlu",
+    "url": "https://intermilan.bynder.com/asset/d2d61e41-0a50-4b09-8c55-f9f31a27e898/thumbnail/webimage-Calhanoglu_2x",
+    "file": "/players/inter-6.png"
+  },
+  {
+    "id": "inter-7",
+    "name": "Lautaro",
+    "url": "https://intermilan.bynder.com/asset/d263ee82-0425-4e94-a94d-a29645fbd010/thumbnail/webimage-Lautaro_2x",
+    "file": "/players/inter-7.png"
+  },
+  {
+    "id": "inter-8",
+    "name": "Thuram",
+    "url": "https://intermilan.bynder.com/asset/8c315e8f-ec60-4db7-aacf-bde894e2ea3d/thumbnail/webimage-Thuram_2x",
+    "file": "/players/inter-8.png"
+  },
+  {
+    "id": "liverpool-1",
+    "name": "Alisson",
+    "url": "https://images.ctfassets.net/rm6ms1yxue4m/OivRpVQNn3BtONldeytXN/dc90f37a44d7761bd0a578ebda819f30/alisson-app-profile.png?w=600&fm=png",
+    "file": "/players/liverpool-1.png"
+  },
+  {
+    "id": "liverpool-2",
+    "name": "Kelleher",
+    "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p200720.png",
+    "file": "/players/liverpool-2.png"
+  },
+  {
+    "id": "liverpool-3",
+    "name": "Van Dijk",
+    "url": "https://images.ctfassets.net/rm6ms1yxue4m/3uqeOrKGVp2BjVWEvYApPM/077c15de2e1efe6fc3db0e05f252247a/virgil-van-dijk-app-profile.png?w=600&fm=png",
+    "file": "/players/liverpool-3.png"
+  },
+  {
+    "id": "liverpool-4",
+    "name": "Robertson",
+    "url": "https://www.footyrenders.com/render/andrew-robertson-20.png",
+    "file": "/players/liverpool-4.png"
+  },
+  {
+    "id": "liverpool-5",
+    "name": "Mac Allister",
+    "url": "https://images.ctfassets.net/rm6ms1yxue4m/5yVVpvwmP34gF9gw4v5vYW/d52e0e12ce0856cca8723e5245e9882f/alexis-mac-allister-app-profile.png?w=600&fm=png",
+    "file": "/players/liverpool-5.png"
+  },
+  {
+    "id": "liverpool-6",
+    "name": "Szoboszlai",
+    "url": "https://images.ctfassets.net/rm6ms1yxue4m/11UIdWWOs7D1AjDAtCXNny/b6540fe77c79e36e6889b6c231a4d49f/dominik-szoboszlai-app-profile.png?w=600&fm=png",
+    "file": "/players/liverpool-6.png"
+  },
+  {
+    "id": "liverpool-7",
+    "name": "Salah",
+    "url": "https://www.footyrenders.com/render/Mohamed-768x1063.png",
+    "file": "/players/liverpool-7.png"
+  },
+  {
+    "id": "liverpool-8",
+    "name": "Gakpo",
+    "url": "https://images.ctfassets.net/rm6ms1yxue4m/4uWUJQFXPVMclf8BuCV7sE/ff0b0b49d26362723f4bee248ce00c33/cody-gakpo-app-profile.png?w=600&fm=png",
+    "file": "/players/liverpool-8.png"
+  }
+]

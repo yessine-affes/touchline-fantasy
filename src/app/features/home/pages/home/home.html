@@ -1,0 +1,55 @@
+<section class="hero grid items-center gap-10 py-14 lg:grid-cols-[1.2fr_1fr]">
+  <div>
+    <p class="eyebrow">EUROPEAN FANTASY / FIRST EDITION</p>
+    <h1>YOUR INSTINCT.<br />YOUR ELEVEN.<br /><em>YOUR GAME.</em></h1>
+    <p class="mt-6 max-w-lg text-sm leading-7 text-stone-300">
+      Build a squad across Europe's clubs. Give one player the armband. Make every gameweek count.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="button" routerLink="/fantasy/new">Create your team ↗</a
+      ><a class="button secondary" routerLink="/fantasy/market">Meet the players</a>
+    </div>
+    <p class="mt-4 text-xs text-stone-400">
+      Name your team. Choose your colours. Start your fantasy journey.
+    </p>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <span class="art-ring"></span><span class="art-caption">THE GAME STARTS WITH YOU</span
+    ><img src="/players/bellingham.webp" alt="" /><span class="art-number">XI</span
+    ><span class="armband">C <small>2× POINTS</small></span>
+  </div>
+</section>
+<app-load-state [loading]="catalog.loading()" [error]="catalog.error()" (retry)="catalog.load()" />
+@if (catalog.rules(); as rules) {
+  <section
+    class="mb-12 grid grid-cols-2 gap-px overflow-hidden rounded border border-white/10 bg-white/10 md:grid-cols-4"
+    aria-label="Competition rules"
+  >
+    @for (
+      stat of [
+        { value: catalog.competitionClubs().length, label: 'COMPETING CLUBS' },
+        { value: catalog.players().length, label: 'AVAILABLE PLAYERS' },
+        { value: '€' + rules.budgetTenths / 10 + 'm', label: 'SQUAD BUDGET' },
+        { value: catalog.gameweeks().length, label: 'DEMO GAMEWEEKS' },
+      ];
+      track stat.label
+    ) {
+      <div class="bg-[#171e19] px-6 py-7">
+        <strong class="display text-4xl">{{ stat.value }}</strong>
+        <p class="mt-2 text-[10px] tracking-widest text-stone-400">{{ stat.label }}</p>
+      </div>
+    }
+  </section>
+}
+<section class="mb-14">
+  <p class="eyebrow">A SMALL GAME. A COMPLETE JOURNEY.</p>
+  <div class="mt-5 grid gap-4 md:grid-cols-3">
+    @for (step of steps; track step.title) {
+      <article class="surface p-6">
+        <span class="text-xs text-lime-200">{{ step.number }}</span>
+        <h2 class="display mt-5 text-3xl">{{ step.title }}</h2>
+        <p class="mt-3 text-sm leading-6 text-stone-400">{{ step.description }}</p>
+      </article>
+    }
+  </div>
+</section>

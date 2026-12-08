@@ -1,0 +1,50 @@
+<article class="panel">
+  <span class="backdrop-number" aria-hidden="true">2×</span>
+  @if (player().portrait) {
+    <img class="portrait" [src]="player().portrait" alt="" />
+  } @else {
+    <img class="club-art" [src]="club()?.crest" alt="" />
+  }
+  <span class="shade" aria-hidden="true"></span>
+  <button
+    class="explore"
+    type="button"
+    [attr.aria-label]="'Explore ' + player().name"
+    [attr.aria-expanded]="active()"
+    [attr.aria-controls]="'details-' + player().id"
+    (mouseenter)="activate.emit()"
+    (focus)="activate.emit()"
+    (click)="activate.emit()"
+  >
+    <span class="position">{{ player().position | positionLabel }}</span>
+    <span class="badge" [class.selected]="captain()">{{ captain() ? 'C' : '2×' }}</span>
+    <span class="identity"
+      ><small>{{ club()?.name }}</small
+      ><strong>{{ player().name }}</strong></span
+    >
+  </button>
+  <div class="details" [id]="'details-' + player().id" [attr.inert]="active() ? null : ''">
+    @if (fixture(); as match) {
+      <p class="fixture">
+        {{ opponent() }} · {{ match.homeClubId === player().clubId ? 'Home' : 'Away'
+        }}<span>{{ match.kickoff | date: 'dd MMM, HH:mm' }} · demo fixture</span>
+      </p>
+    } @else {
+      <p class="fixture">No upcoming fixture</p>
+    }
+    <p class="example">
+      6 points <span>→ {{ example }} pts</span
+      ><small>Captain scoring example, not a prediction</small>
+    </p>
+    <button
+      type="button"
+      class="choose"
+      [disabled]="disabled() || captain()"
+      [attr.aria-label]="'Make ' + player().name + ' captain'"
+      [attr.aria-pressed]="captain()"
+      (click)="select()"
+    >
+      {{ pending() ? 'SAVING…' : captain() ? '✓ YOUR CAPTAIN' : 'MAKE CAPTAIN ↗' }}
+    </button>
+  </div>
+</article>

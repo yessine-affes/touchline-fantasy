@@ -1,0 +1,110 @@
+<section class="py-10">
+  <p class="eyebrow">THE ARMBAND IS YOUR CALL</p>
+  <h1 class="page-title">ONE CHOICE. <em>DOUBLE POINTS.</em></h1>
+  <p class="mt-4 max-w-2xl text-sm leading-7 text-stone-300">
+    Choose a captain from your saved eleven. Their gameweek points count twice. You can change your
+    choice until the season starts.
+  </p>
+  <app-load-state
+    [loading]="squad.teams.loading()"
+    [error]="squad.teams.loadError()"
+    (retry)="squad.teams.restore()"
+  />
+  <app-load-state
+    [loading]="squad.catalog.loading()"
+    [error]="squad.catalog.error()"
+    (retry)="squad.catalog.load()"
+  />
+  @if (!squad.teams.loading() && !squad.teams.loadError() && !squad.teams.team()) {
+    <p class="notice">Create a team and save your eleven before choosing a captain.</p>
+    <a class="button" routerLink="/fantasy/new">Create your team →</a>
+  }
+  @if (squad.ready()) {
+    @if (!complete()) {
+      <p class="notice">Save a complete, valid starting XI before choosing a captain.</p>
+      <a class="button" routerLink="/fantasy/squad">Complete your squad →</a>
+    } @else {
+      @if (squad.dirty()) {
+        <p class="notice">
+          You have unsaved squad changes.
+          <a class="text-lime-200 underline" routerLink="/fantasy/squad"
+            >Save or restore your squad</a
+          >
+          before choosing a captain.
+        </p>
+      }
+      @if (squad.locked()) {
+        <p class="notice">Your season has started. Captain changes are locked.</p>
+      }
+      <div class="mt-7 flex flex-wrap items-center justify-between gap-4">
+        <p class="text-xs text-stone-400">
+          Your {{ candidates().length }} saved players ·
+          {{ nextWeek()?.label ?? 'Season complete' }}
+        </p>
+        <div class="flex gap-2">
+          <button class="filter" aria-label="Scroll players left" (click)="scroll(strip, -1)">
+            ←</button
+          ><button class="filter" aria-label="Scroll players right" (click)="scroll(strip, 1)">
+            →
+          </button>
+        </div>
+      </div>
+      <div
+        #strip
+        class="mt-4 flex h-[520px] gap-1 overflow-x-auto pb-3"
+        aria-label="Choose your captain"
+      >
+        @for (player of candidates(); track player.id) {
+          <app-captain-panel
+            [player]="player"
+            [club]="club(player.clubId)"
+            [fixture]="fixture(player)"
+            [opponent]="opponent(player)"
+            [active]="active() === player.id"
+            [captain]="squad.teams.team()?.captainId === player.id"
+            [disabled]="!canChoose()"
+            [pending]="squad.teams.saving() && attempted() === player.id"
+            (activate)="active.set(player.id)"
+            (choose)="save(player.id)"
+          />
+        }
+      </div>
+      <div class="surface mt-5 flex flex-wrap items-center justify-between gap-4 p-5">
+        <div>
+          <p class="eyebrow">SAVED CAPTAIN</p>
+          <p class="display mt-2 text-2xl">{{ captain()?.name ?? 'The armband is waiting.' }}</p>
+          <p class="mt-2 text-xs text-stone-300">
+            {{
+              captain()
+                ? 'Your captain is saved. Reloading keeps your choice.'
+                : 'Explore a player panel and choose Make captain.'
+            }}
+          </p>
+        </div>
+        @if (captain()) {
+          <button class="button secondary" [disabled]="!canChoose()" (click)="save(null)">
+            Clear captain
+          </button>
+        }
+      </div>
+      <p class="mt-4 text-xs text-stone-400">
+        The numbers in the panels explain the multiplier only. See Gameweeks for your revealed
+        results.
+      </p>
+    }
+    @if (squad.teams.saveError()) {
+      <div role="alert" class="notice">
+        <p>{{ squad.teams.saveError() }}</p>
+        @if (attempted() !== undefined && canChoose()) {
+          <button class="button mt-4" (click)="retry()">Retry captain save</button>
+        }
+      </div>
+    }
+    <p role="status" class="mt-4 text-sm text-lime-200">{{ message() }}</p>
+    <div class="mt-6 flex flex-wrap gap-5 text-sm text-lime-200">
+      <a routerLink="/fantasy/squad">← Back to squad</a
+      ><a routerLink="/fantasy/dashboard">View team profile →</a
+      ><a routerLink="/fantasy/gameweeks">Continue to gameweeks →</a>
+    </div>
+  }
+</section>

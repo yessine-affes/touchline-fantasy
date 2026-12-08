@@ -1,0 +1,196 @@
+:host {
+  display: block;
+  flex: 0 0 160px;
+  min-width: 0;
+  transition: flex-basis 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+:host(.expanded) {
+  flex-basis: 360px;
+}
+.panel {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    color-mix(in srgb, var(--club), #15201b 50%),
+    #101813 85%
+  );
+  border: 1px solid #ffffff18;
+}
+:host(.captained) .panel {
+  border-color: var(--theme-accent);
+  box-shadow: inset 0 3px var(--theme-accent);
+}
+.backdrop-number {
+  position: absolute;
+  top: 20px;
+  width: 100%;
+  text-align: center;
+  font: 180px var(--font-display);
+  color: #ffffff0b;
+}
+.portrait,
+.club-art {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  object-fit: contain;
+  pointer-events: none;
+  max-width: none;
+}
+.portrait {
+  width: 310px;
+  height: 310px;
+  top: 45px;
+}
+.club-art {
+  width: 115px;
+  height: 140px;
+  top: 85px;
+  filter: drop-shadow(0 12px 16px #0006);
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent 18%, #0b140e55 40%, #0b140ef5 72%);
+}
+.explore {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.position {
+  position: absolute;
+  top: 20px;
+  left: 16px;
+  font-size: 10px;
+  color: #ced8c7;
+}
+.badge {
+  position: absolute;
+  right: 12px;
+  top: 42px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  font: 18px var(--font-display);
+}
+.badge.selected {
+  background: var(--theme-accent);
+  color: #16200e;
+}
+.identity {
+  position: absolute;
+  left: 16px;
+  right: 12px;
+  bottom: 30px;
+  transition: bottom 0.35s;
+}
+.identity small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #c4d2bb;
+  margin-bottom: 7px;
+}
+.identity strong {
+  font: 28px/1 var(--font-display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  display: block;
+}
+:host(.expanded) .identity {
+  bottom: 235px;
+  left: 22px;
+}
+:host(.expanded) .identity strong {
+  font-size: 40px;
+}
+.details {
+  position: absolute;
+  bottom: 20px;
+  left: 22px;
+  right: 22px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+:host(.expanded) .details {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0.15s;
+}
+.fixture {
+  font-size: 13px;
+  border-top: 1px solid #ffffff30;
+  padding-top: 14px;
+}
+.fixture span {
+  display: block;
+  font-size: 10px;
+  color: #b9c5b1;
+  margin-top: 6px;
+}
+.example {
+  margin: 16px 0;
+  font: 24px var(--font-display);
+}
+.example span {
+  color: var(--theme-accent);
+  margin-left: 10px;
+}
+.example small {
+  display: block;
+  font:
+    10px/1.5 'Segoe UI',
+    sans-serif;
+  color: #b9c5b1;
+  margin-top: 4px;
+}
+.choose {
+  width: 100%;
+  padding: 13px 12px;
+  background: var(--theme-accent);
+  color: var(--button-ink);
+  border: 0;
+  font: 18px var(--font-display);
+  cursor: pointer;
+}
+.choose:disabled {
+  cursor: default;
+}
+.choose[aria-pressed='true'] {
+  opacity: 1;
+}
+button:focus-visible {
+  outline: 2px solid #efffdb;
+  outline-offset: -4px;
+}
+@media (max-width: 600px) {
+  :host(.expanded) {
+    flex-basis: calc(100vw - 48px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :host,
+  .identity,
+  .details {
+    transition: none;
+  }
+}
+
+.choose {
+  background: var(--club-primary);
+  color: var(--button-ink);
+}

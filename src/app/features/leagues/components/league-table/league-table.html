@@ -1,0 +1,62 @@
+<section class="surface mt-8 p-5 md:p-8" aria-label="Mini-league">
+  <p class="eyebrow">YOUR MINI-LEAGUE</p>
+  <h2 class="display mt-3 text-3xl">THE RACE FOR FIRST.</h2>
+  <p class="mt-3 text-sm leading-7 text-stone-400">
+    You and {{ league.opponents().length }} demo opponents. Everyone is scored through your last
+    revealed gameweek. Equal totals share a rank.
+  </p>
+  <app-load-state [loading]="league.loading()" [error]="league.error()" (retry)="league.load()" />
+  @if (league.dataError()) {
+    <div class="notice" role="alert">
+      {{ league.dataError()
+      }}<button class="button mt-3" (click)="league.reload()">Reload league data</button>
+    </div>
+  }
+  @if (league.ready()) {
+    @if (!league.opponents().length) {
+      <p class="notice">No demo opponents are available. Your own points still appear below.</p>
+    }
+    @if (!league.season.revealed()) {
+      <p class="notice">
+        No results yet. All teams start on zero; ranks appear after the first reveal.
+      </p>
+    }
+    <table class="mt-5 w-full table-fixed text-left text-sm">
+      <caption class="sr-only">
+        Standings through Gameweek
+        {{
+          league.season.revealed()
+        }}
+      </caption>
+      <thead class="border-b border-white/10 text-xs text-stone-400">
+        <tr>
+          <th class="w-12 pb-3" scope="col">Rank</th>
+          <th class="pb-3" scope="col">Team</th>
+          <th class="w-14 pb-3 text-right" scope="col">Latest</th>
+          <th class="w-14 pb-3 text-right" scope="col">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of league.rows(); track row.id) {
+          <tr
+            class="border-b border-white/10"
+            [style.background-color]="row.isYou ? 'rgba(190,242,100,0.08)' : null"
+            [attr.aria-label]="row.isYou ? 'Your standing' : row.name"
+          >
+            <td class="py-5 pl-1 text-lime-200">
+              {{ league.season.revealed() ? row.rank : '—' }}
+            </td>
+            <th class="break-words py-5 pr-2 font-normal" scope="row">
+              <span class="display text-xl">{{ row.name }}</span><span
+                class="mt-1 block text-xs text-stone-400"
+                >{{ row.managerName }} · {{ row.isYou ? 'You' : 'Demo' }}</span
+              >
+            </th>
+            <td class="text-right">{{ row.latest }}</td>
+            <td class="pr-1 text-right font-bold text-lime-200">{{ row.total }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

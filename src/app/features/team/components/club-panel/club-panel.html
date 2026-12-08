@@ -1,0 +1,39 @@
+<button
+  type="button"
+  class="club-panel"
+  [attr.aria-label]="'Support ' + club().name"
+  [attr.aria-pressed]="selected()"
+  (mouseenter)="explore()"
+  (focus)="explore()"
+  (click)="choose.emit()"
+>
+  <img class="poster" [src]="club().poster" alt="" />
+  @if (!failed()) {
+    <video
+      #clip
+      [src]="club().video"
+      [muted]="true"
+      loop
+      playsinline
+      preload="metadata"
+      [poster]="club().poster"
+      [class.playing]="playing() && active()"
+      (playing)="playing.set(true)"
+      (pause)="playing.set(false)"
+      aria-hidden="true"
+      (error)="failed.set(true)"
+    ></video>
+  }
+  <span class="shade"></span><span class="country">{{ club().country }}</span>
+  @if (selected()) {
+    <span class="chosen">✓ YOUR COLOURS</span>
+  }
+  <span class="club-identity"
+    ><img [src]="club().crest" alt="" /><strong>{{ club().name }}</strong
+    ><app-club-colours [club]="club()"
+  /></span>
+  >
+  <span class="club-action"
+    >{{ selected() ? 'CLUB SELECTED' : 'THESE ARE MY COLOURS' }} <span>↗</span></span
+  >
+</button>

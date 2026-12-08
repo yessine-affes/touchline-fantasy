@@ -1,0 +1,52 @@
+<section class="mx-auto max-w-lg py-12">
+  <p class="eyebrow">YOUR CLUB. YOUR ACCOUNT.</p>
+  <h1 class="page-title">{{ mode() === 'login' ? 'WELCOME BACK.' : 'JOIN TOUCHLINE.' }}</h1>
+  <p class="my-5 text-sm text-stone-300">
+    Save your team to your account and compete with friends in private leagues. Use an email
+    address, including Gmail.
+  </p>
+  <form class="surface p-6" [formGroup]="form" (ngSubmit)="submit()" appFocusInvalid>
+    <label for="account-email" class="block text-sm">Email address</label>
+    <input
+      id="account-email"
+      [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+      type="email"
+      autocomplete="email"
+      formControlName="email"
+      class="mt-2 mb-5 w-full rounded border border-white/30 bg-transparent p-3"
+      maxlength="254"
+    />
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <p class="mb-4 text-sm text-red-300">Enter a valid email address.</p>
+    }
+    <label for="account-password" class="block text-sm">Password</label>
+    <input
+      id="account-password"
+      [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+      type="password"
+      [attr.autocomplete]="mode() === 'login' ? 'current-password' : 'new-password'"
+      formControlName="password"
+      class="mt-2 w-full rounded border border-white/30 bg-transparent p-3"
+      minlength="8"
+      maxlength="128"
+    />
+    <p class="mt-2 text-xs text-stone-400">8–128 characters. Choose a password for this app.</p>
+    @if (form.controls.password.touched && form.controls.password.invalid) {
+      <p class="mt-3 text-sm text-red-300">Your password must have at least eight characters.</p>
+    }
+    @if (auth.error()) {
+      <p role="alert" class="notice">{{ auth.error() }}</p>
+    }
+    <button class="button mt-6 w-full" [disabled]="busy()">
+      {{ busy() ? 'Please wait…' : mode() === 'login' ? 'Sign in' : 'Create account' }}
+    </button>
+  </form>
+  <button
+    type="button"
+    class="mt-6 text-sm text-lime-200 underline"
+    [disabled]="busy()"
+    (click)="toggle()"
+  >
+    {{ mode() === 'login' ? 'New here? Create an account' : 'Already registered? Sign in' }}
+  </button>
+</section>

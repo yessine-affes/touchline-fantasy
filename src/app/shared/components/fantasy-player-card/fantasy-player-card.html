@@ -1,0 +1,51 @@
+<div
+  class="collectible"
+  [attr.aria-label]="player().name + ', ' + player().position + ', ' + club()?.name"
+>
+  <div class="position">
+    <strong>{{ player().position }}</strong><img [src]="club()?.crest" alt="" />
+  </div>
+  @if (player().portrait && failed() !== player().portrait) {
+    <img
+      class="portrait"
+      [style.width.%]="framing().width"
+      [style.left.%]="framing().left"
+      [style.top.%]="framing().top"
+      [src]="player().portrait"
+      alt=""
+      (error)="failed.set(player().portrait)"
+    />
+  } @else {
+    <svg class="kit" viewBox="0 0 120 130" aria-hidden="true">
+      <path
+        d="M37 10 12 23 2 52 23 63 31 48 31 122 89 122 89 48 97 63 118 52 108 23 83 10 72 19 48 19Z"
+        fill="var(--kit-primary)"
+        stroke="#302719"
+        stroke-width="2"
+      />
+      <path d="M51 20H69V122H51Z" fill="var(--kit-secondary)" opacity=".8" />
+      <path d="M37 10Q60 40 83 10L72 19H48Z" fill="var(--kit-secondary)" />
+      <text
+        x="60"
+        y="77"
+        text-anchor="middle"
+        fill="white"
+        stroke="#111"
+        stroke-width=".8"
+        paint-order="stroke"
+        font-size="22"
+        font-weight="bold"
+      >
+        {{ initials() }}
+      </text>
+    </svg>
+  }
+  <div class="identity">
+    <strong>{{ player().name }}</strong><span
+      >{{ player().priceTenths / 10 | currency: 'EUR' : 'symbol' : '1.1-1' }}m</span
+    >
+  </div>
+  <div class="footer">
+    <span>{{ club()?.name }}</span><b>FANTASY</b>
+  </div>
+</div>

@@ -1,0 +1,161 @@
+<section class="py-10">
+  <p class="eyebrow">01 / YOUR IDENTITY · 02 / YOUR COLOURS</p>
+  <h1 class="page-title">
+    {{ teams.team() ? 'YOUR TEAM.' : 'MAKE IT YOURS.' }} <em>START HERE.</em>
+  </h1>
+  <p class="mt-4 max-w-2xl text-sm leading-7 text-stone-300">
+    Give your fantasy team a name, then choose the club you support. Your squad can include players
+    from every club.
+  </p>
+  <app-load-state
+    [loading]="teams.loading()"
+    [error]="teams.loadError()"
+    (retry)="teams.restore()"
+  />
+  <app-load-state
+    [loading]="catalog.loading()"
+    [error]="catalog.error()"
+    (retry)="catalog.load()"
+  />
+  @if (!teams.loading() && !teams.loadError() && !catalog.loading() && !catalog.error()) {
+    <form
+      appFocusInvalid
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+      novalidate
+      [attr.aria-busy]="teams.saving()"
+    >
+      <fieldset [disabled]="teams.saving()" class="mt-8 min-w-0">
+        <legend class="eyebrow mb-4">01 / NAME YOUR TEAM</legend>
+        <div class="surface grid gap-6 p-6 md:grid-cols-2">
+          <div>
+            <label for="managerName" class="block text-sm mb-2">Manager name</label>
+            <input
+              id="managerName"
+              formControlName="managerName"
+              autocomplete="name"
+              required
+              class="identity-input"
+              aria-describedby="manager-help"
+              [attr.aria-invalid]="
+                form.controls.managerName.touched && form.controls.managerName.invalid
+              "
+            />
+            <p
+              id="manager-help"
+              class="mt-2 text-xs"
+              [class.text-red-300]="
+                form.controls.managerName.touched && form.controls.managerName.invalid
+              "
+            >
+              {{
+                form.controls.managerName.touched && form.controls.managerName.invalid
+                  ? 'Enter a manager name of 2–30 characters. Spaces alone do not count.'
+                  : '2–30 characters, excluding spaces at the start and end.'
+              }}
+            </p>
+          </div>
+          <div>
+            <label for="teamName" class="block text-sm mb-2">Fantasy team name</label>
+            <input
+              id="teamName"
+              formControlName="name"
+              autocomplete="off"
+              required
+              class="identity-input"
+              aria-describedby="team-help"
+              [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid"
+            />
+            <p
+              id="team-help"
+              class="mt-2 text-xs"
+              [class.text-red-300]="form.controls.name.touched && form.controls.name.invalid"
+            >
+              {{
+                form.controls.name.touched && form.controls.name.invalid
+                  ? 'Enter a team name of 3–30 characters. Spaces alone do not count.'
+                  : '3–30 characters. Make it a name worth remembering.'
+              }}
+            </p>
+          </div>
+        </div>
+        <h2 class="eyebrow mt-9">02 / CHOOSE YOUR FAVOURITE CLUB</h2>
+        <p class="mt-3 text-xs text-stone-400">
+          Your club personalises your profile. It does not limit your player choices.
+        </p>
+        @if (catalog.clubs().length) {
+          <section
+            class="mt-5 flex h-[460px] gap-1 overflow-x-auto"
+            aria-label="Favourite club"
+            aria-describedby="club-help"
+            [attr.aria-invalid]="
+              form.controls.favoriteClubId.touched && form.controls.favoriteClubId.invalid
+            "
+          >
+            @for (club of catalog.clubs(); track club.id) {
+              <app-club-panel
+                [club]="club"
+                [active]="active() === club.id"
+                [selected]="selected() === club.id"
+                (activate)="active.set(club.id)"
+                (choose)="choose(club.id)"
+              />
+            }
+          </section>
+          <p role="status" class="mt-4 text-sm">
+            {{
+              favorite()
+                ? favorite()!.name + ' — your colours, your fantasy team.'
+                : 'Explore a panel, then choose your club.'
+            }}
+          </p>
+          @if (favorite(); as club) {
+            <div
+              class="surface mt-4 flex flex-wrap items-center gap-5 p-5"
+              [style.border-left]="'4px solid ' + club.color"
+            >
+              <span class="eyebrow">YOUR PROFILE COLOURS</span>
+              <app-club-colours [club]="club" />
+              <span class="text-xs text-stone-300"
+                >{{ club.colors[0].name }} accent + {{ club.colors[1].name }} detail</span
+              >
+            </div>
+            @if (!club.inCompetition) {
+              <p class="mt-3 text-xs text-stone-400">
+                Manchester City is available for your profile colours. This demo's player pool still
+                contains four competing clubs.
+              </p>
+            }
+          }
+        } @else {
+          <p class="notice">No clubs are available yet.</p>
+        }
+        <p id="club-help" class="mt-2 text-xs text-red-300">
+          @if (form.controls.favoriteClubId.touched && form.controls.favoriteClubId.invalid) {
+            Choose one of the available clubs.
+          }
+        </p>
+      </fieldset>
+      @if (teams.saveError()) {
+        <p role="alert" class="notice">{{ teams.saveError() }}</p>
+      }
+      @if (teams.storageWarning()) {
+        <p role="alert" class="notice">{{ teams.storageWarning() }}</p>
+      }
+      <div
+        class="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6"
+      >
+        <p class="text-xs text-stone-400">
+          {{
+            teams.team()
+              ? 'Update your identity. Your squad and season stay with your team.'
+              : 'Your profile will be saved on this device’s demo server.'
+          }}
+        </p>
+        <button type="submit" class="button" [disabled]="teams.saving() || !catalog.clubs().length">
+          {{ teams.saving() ? 'Saving…' : teams.team() ? 'Save changes →' : 'Create my team →' }}
+        </button>
+      </div>
+    </form>
+  }
+</section>

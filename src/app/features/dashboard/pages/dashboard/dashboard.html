@@ -1,0 +1,84 @@
+<section class="py-12">
+  <p class="eyebrow">YOUR FANTASY HOME</p>
+  <app-load-state
+    [loading]="teams.loading()"
+    [error]="teams.loadError()"
+    (retry)="teams.restore()"
+  />
+  <app-load-state
+    [loading]="catalog.loading()"
+    [error]="catalog.error()"
+    (retry)="catalog.load()"
+  />
+  @if (!teams.loading() && !teams.loadError()) {
+    @if (teams.team(); as team) {
+      <div
+        class="surface mt-6 p-8"
+        [style.border-top]="'4px solid ' + (club()?.color ?? '#c5ed89')"
+      >
+        <div class="flex flex-wrap items-center gap-6">
+          @if (club(); as favorite) {
+            <img [src]="favorite.crest" [alt]="favorite.name" class="h-20 w-20 object-contain" />
+          }
+          <div class="min-w-0">
+            <p class="text-sm text-stone-300">Welcome, {{ team.managerName }}</p>
+            <h1 class="page-title break-words">{{ team.name }}</h1>
+          </div>
+        </div>
+        <p class="mt-6 text-sm text-stone-300">
+          Your team profile is saved. {{ club()?.name ?? 'Your favourite club' }} is part of your
+          identity; your eleven can come from every club.
+        </p>
+        @if (club(); as favorite) {
+          <div class="mt-5"><app-club-colours [club]="favorite" /></div>
+        }
+        <a routerLink="/fantasy/new" class="button secondary mt-6">Edit team details</a>
+      </div>
+      @if (teams.storageWarning()) {
+        <p role="alert" class="notice">{{ teams.storageWarning() }}</p>
+      }
+      <app-season-summary />
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        <article class="surface p-6">
+          <p class="eyebrow">YOUR SAVED SQUAD</p>
+          <h2 class="display mt-4 text-3xl">{{ team.playerIds.length }} / 11 players saved.</h2>
+          <p class="my-4 text-sm leading-7 text-stone-300">
+            {{
+              team.seasonStarted
+                ? 'Your squad is locked for this season. Review your selections on the pitch.'
+                : 'Build a legal starting XI and up to four substitutes within €100m. Maximum four players per club.'
+            }}
+          </p>
+          <a routerLink="/fantasy/squad" class="button">Manage squad →</a>
+        </article>
+        <article class="surface p-6">
+          <p class="eyebrow">YOUR PROGRESS</p>
+          <p class="mt-5 text-sm">✓ Team identity created</p>
+          <p class="mt-4 text-sm text-stone-400">
+            {{ team.playerIds.length }} squad selections saved
+          </p>
+          <p class="mt-4 text-sm text-stone-300">
+            Captain: {{ captain()?.name ?? 'Not selected' }}
+          </p>
+          <a routerLink="/fantasy/captain" class="button secondary mt-5"
+            >{{ captain() ? 'Review captain' : 'Choose captain' }} →</a
+          >
+          <p class="mt-4 text-sm text-stone-400">
+            {{
+              team.seasonStarted
+                ? team.lastRevealedGameweek + ' / 3 gameweeks revealed'
+                : 'Your season is ready when you are.'
+            }}
+          </p>
+          <a routerLink="/fantasy/gameweeks" class="button secondary mt-4"
+            >{{ team.seasonStarted ? 'View results' : 'Prepare season' }} →</a
+          >
+        </article>
+      </div>
+    } @else {
+      <h1 class="page-title">YOUR TEAM STARTS HERE.</h1>
+      <p class="my-6 text-sm">Create a team to begin your fantasy journey.</p>
+      <a routerLink="/fantasy/new" class="button">Create your team →</a>
+    }
+  }
+</section>

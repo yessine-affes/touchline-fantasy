@@ -1,0 +1,27 @@
+:host {
+  display: block;
+}
+.palette {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.swatches {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid #ffffff70;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.swatches span {
+  width: 24px;
+  height: 10px;
+}
+.names {
+  font:
+    10px/1.5 'Segoe UI',
+    sans-serif;
+  letter-spacing: 0.3px;
+  color: #f4f5ef;
+}
